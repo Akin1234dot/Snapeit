@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapeit | About — Our Story & Mission</title>
+  <meta name="description" content="Learn about Snapeit, Lagos-based technology company delivering Microsoft 365, custom software, web design, solar solutions, CCTV, and POS systems with integrity and innovation." />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #0b0c0e;
+      --paper: #f5f2ec;
+      --cream: #ede9e0;
+      --blue: #1741f5;
+      --blue-dim: rgba(23,65,245,0.10);
+      --blue-mid: rgba(23,65,245,0.22);
+      --rust: #c9420a;
+      --muted: #6b6860;
+      --line: rgba(11,12,14,0.10);
+      --r: 28px;
+      --transition: all 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--blue); color: #fff; }
+
+    /* Noise texture */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.5;
+    }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.07s; }
+    .d2 { transition-delay: 0.15s; }
+    .d3 { transition-delay: 0.23s; }
+    .d4 { transition-delay: 0.31s; }
+
+    /* Navigation */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 72px;
+      background: rgba(245,242,236,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.2s;
+    }
+    nav.scrolled { box-shadow: 0 4px 28px rgba(0,0,0,0.06); }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem; font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink); text-decoration: none;
+    }
+    .logo em { color: var(--blue); font-style: normal; }
+
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px; background: var(--blue); transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--blue); }
+    .nav-links a.active::after { width: 100%; background: var(--blue); }
+
+    .nav-cta {
+      background: var(--ink); color: #fff;
+      padding: 0.5rem 1.4rem; border-radius: 99px;
+      font-size: 0.83rem; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--blue); transform: scale(1.03); }
+
+    /* Page Header */
+    .page-header {
+      padding: 140px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 80px solid var(--blue-dim);
+      pointer-events: none;
+    }
+    .header-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue);
+      background: var(--blue-dim); border: 1px solid var(--blue-mid);
+      padding: 0.35rem 1rem; border-radius: 99px; margin-bottom: 1.6rem;
+    }
+    .page-header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+    }
+    .page-header h1 em { color: var(--blue); font-style: italic; }
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    /* Section Styles */
+    section { padding: 90px 6vw; }
+    .section-kicker {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 0.9rem;
+    }
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.025em; margin-bottom: 1rem;
+    }
+    h2 em { font-style: italic; color: var(--blue); }
+
+    /* Story Section */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .story-text .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.75;
+    }
+    .story-image {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      background: var(--cream);
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+    }
+    .story-image .placeholder-art {
+      text-align: center;
+      padding: 3rem;
+    }
+    .story-image .placeholder-art i {
+      font-size: 5rem;
+      color: var(--blue);
+      opacity: 0.4;
+      margin-bottom: 1rem;
+    }
+    .story-image .placeholder-art span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      background: var(--ink);
+      color: #fff;
+      padding: 3rem 6vw;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 0;
+    }
+    .stat-banner-item {
+      text-align: center;
+    }
+    .stat-banner-item .num {
+      font-family: 'Fraunces', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-banner-item .num span { color: var(--blue); }
+    .stat-banner-item .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 6px;
+    }
+
+    /* Mission Vision */
+    .mission-vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .mv-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 2.5rem;
+      transition: var(--transition);
+    }
+    .mv-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+      background: var(--blue-dim);
+    }
+    .mv-card i {
+      font-size: 2.2rem;
+      color: var(--blue);
+      margin-bottom: 1.2rem;
+    }
+    .mv-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+    }
+    .mv-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Values Grid */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .value-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .value-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      background: var(--blue-dim);
+    }
+    .value-card i {
+      font-size: 1.8rem;
+      color: var(--blue);
+      margin-bottom: 1rem;
+    }
+    .value-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .value-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .team-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+    }
+    .team-avatar {
+      width: 100px;
+      height: 100px;
+      background: var(--blue-dim);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+    .team-avatar i {
+      font-size: 2.8rem;
+      color: var(--blue);
+    }
+    .team-card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .team-card .role {
+      font-size: 0.8rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .team-card .bio {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      padding: 80px 6vw;
+    }
+    .cta-banner h2 {
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .cta-banner h2 em { color: var(--blue); }
+    .cta-banner p {
+      color: rgba(255,255,255,0.6);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blue);
+      color: #fff;
+      padding: 0.9rem 2.2rem;
+      border-radius: 99px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(23,65,245,0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      padding: 4rem 6vw 2.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .footer-logo em { color: var(--blue); font-style: normal; }
+    .footer-col h5 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.6rem; }
+    .footer-col a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .story-grid, .mission-vision-grid, .values-grid, .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="logo" href="#">Snape<em>it</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="service.html">Services</a></li>
+    <li><a href="why.html">Why Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="tel:09025600247" class="nav-cta"><i class="fas fa-phone-alt"></i> 09025600247</a>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="header-eyebrow reveal">
+    <span class="dot"></span> Our Story
+  </div>
+  <h1 class="reveal d1">Building Technology <em>That Matters</em></h1>
+  <p class="reveal d2">Snapeit was born in Lagos with a singular mission: to deliver technology that actually works for Nigerian businesses — no jargon, no overpromises, just results.</p>
+</div>
+
+<!-- Stats Banner -->
+<div class="stats-banner">
+  <div class="stat-banner-item reveal">
+    <div class="num"><span>125</span>+</div>
+    <div class="label">Clients Served</div>
+  </div>
+  <div class="stat-banner-item reveal d1">
+    <div class="num">24/<span>7</span></div>
+    <div class="label">Support Available</div>
+  </div>
+  <div class="stat-banner-item reveal d2">
+    <div class="num"><span>98</span>%</div>
+    <div class="label">Retention Rate</div>
+  </div>
+  <div class="stat-banner-item reveal d3">
+    <div class="num"><span>6</span></div>
+    <div class="label">Core Services</div>
+  </div>
+</div>
+
+<!-- Story Section -->
+<section>
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="section-kicker reveal">Who We Are</div>
+      <h2 class="reveal d1">From Lagos, <em>For Nigeria</em></h2>
+      <p class="lead reveal d2">Founded in 2020, Snapeit began as a small team of engineers and problem-solvers who believed that technology shouldn't be complicated. We saw businesses struggling with unreliable software, expensive energy costs, and security gaps — and we knew we could do better.</p>
+      <p class="lead reveal d3">Today, we're proud to serve businesses across Nigeria, from startups to established enterprises. We combine global best practices with deep local understanding, delivering Microsoft 365 solutions, custom software, web platforms, solar systems, CCTV security, and POS software that actually drive growth.</p>
+      <p class="lead reveal d4"><strong>We don't just sell tech — we build long-term partnerships rooted in trust, transparency, and measurable results.</strong></p>
+    </div>
+    <div class="story-image reveal d2">
+      <div class="placeholder-art">
+        <i class="fas fa-chart-line"></i>
+        <i class="fas fa-laptop-code" style="margin-left: 1rem;"></i>
+        <i class="fas fa-solar-panel" style="margin-left: 1rem;"></i>
+        <span>Innovation meets integrity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section style="background: var(--cream);">
+  <div style="text-align: center; max-width: 700px; margin: 0 auto 2rem;">
+    <div class="section-kicker reveal">Our Compass</div>
+    <h2 class="reveal d1">Mission & <em>Vision</em></h2>
+  </div>
+  <div class="mission-vision-grid">
+    <div class="mv-card reveal">
+      <i class="fas fa-bullseye"></i>
+      <h3>Mission</h3>
+      <p>To democratize access to cutting-edge technology, empowering Nigerian businesses with solutions that are reliable, scalable, and tailored to their unique needs — delivered with honesty and excellence.</p>
+    </div>
+    <div class="mv-card reveal d1">
+      <i class="fas fa-eye"></i>
+      <h3>Vision</h3>
+      <p>To become Nigeria's most trusted technology partner — where innovation meets integrity, and every client achieves measurable, lasting success.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Core Values -->
+<section>
+  <div style="text-align: center; max-width: 700px; margin: 0 auto 1rem;">
+    <div class="section-kicker reveal">What We Stand For</div>
+    <h2 class="reveal d1">Our Core <em>Values</em></h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <i class="fas fa-lightbulb"></i>
+      <h4>Innovation First</h4>
+      <p>We constantly explore emerging tech to give you a competitive edge.</p>
+    </div>
+    <div class="value-card reveal d1">
+      <i class="fas fa-handshake"></i>
+      <h4>Integrity Always</h4>
+      <p>Honest pricing, transparent communication, no hidden surprises.</p>
+    </div>
+    <div class="value-card reveal d2">
+      <i class="fas fa-users"></i>
+      <h4>Client-Centric</h4>
+      <p>Your goals become our goals — your success is our success.</p>
+    </div>
+    <div class="value-card reveal d3">
+      <i class="fas fa-chart-line"></i>
+      <h4>Excellence</h4>
+      <p>We deliver quality that stands the test of time, every time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership Team -->
+<section style="background: var(--cream);">
+  <div style="text-align: center; max-width: 700px; margin: 0 auto 1rem;">
+    <div class="section-kicker reveal">The People Behind It</div>
+    <h2 class="reveal d1">Meet the <em>Experts</em></h2>
+    <p class="reveal d2" style="color: var(--muted);">A passionate team of technologists, problem-solvers, and innovators.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+      <h4>Oluwaseun Adekunle</h4>
+      <div class="role">Founder & Lead Engineer</div>
+      <div class="bio">10+ years in software architecture, systems design, and cloud infrastructure.</div>
+    </div>
+    <div class="team-card reveal d1">
+      <div class="team-avatar"><i class="fas fa-chalkboard-user"></i></div>
+      <h4>Chiamaka Okafor</h4>
+      <div class="role">Head of Client Success</div>
+      <div class="bio">Ensuring every client gets maximum value from our partnership.</div>
+    </div>
+    <div class="team-card reveal d2">
+      <div class="team-avatar"><i class="fas fa-solar-panel"></i></div>
+      <h4>Emeka Nwosu</h4>
+      <div class="role">Energy Solutions Lead</div>
+      <div class="bio">Solar & power systems specialist with 8+ years in renewable energy.</div>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 2.5rem;">
+    <p style="color: var(--muted);">+ 12 dedicated engineers, designers, and support specialists ready to serve you.</p>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<div class="cta-banner">
+  <h2 class="reveal">Ready to work with <em>us</em>?</h2>
+  <p class="reveal d1">Let's discuss how Snapeit can transform your business operations.</p>
+  <a href="contact.html" class="cta-btn reveal d2">Get in Touch <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Snape<em>it</em></div>
+      <div class="footer-tagline">Smart solutions, future-proof tech.<br>Built in Lagos for Nigeria and beyond.</div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+       <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="why.html">Why Snapeit</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="index.html#services">Microsoft 365</a></li>
+        <li><a href="index.html#services">Web Design</a></li>
+        <li><a href="index.html#services">Solar Systems</a></li>
+        <li><a href="index.html#services">CCTV & POS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Snapeit · Technology for tomorrow, built in Lagos 🇳🇬</span>
+    <div class="social-row">
+      <a href="#" class="soc-link"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="soc-link"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="soc-link"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+</script>
+</body>
+</html>

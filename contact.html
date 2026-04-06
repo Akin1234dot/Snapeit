@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapeit | Contact — Let's Connect</title>
+  <meta name="description" content="Get in touch with Snapeit for Microsoft 365, software development, web design, solar solutions, CCTV, and POS systems. Lagos-based tech experts ready to help." />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #0b0c0e;
+      --paper: #f5f2ec;
+      --cream: #ede9e0;
+      --blue: #1741f5;
+      --blue-dim: rgba(23,65,245,0.10);
+      --blue-mid: rgba(23,65,245,0.22);
+      --muted: #6b6860;
+      --line: rgba(11,12,14,0.10);
+      --transition: all 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--blue); color: #fff; }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.5;
+    }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.07s; }
+    .d2 { transition-delay: 0.15s; }
+    .d3 { transition-delay: 0.23s; }
+    .d4 { transition-delay: 0.31s; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 72px;
+      background: rgba(245,242,236,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.2s;
+    }
+    nav.scrolled { box-shadow: 0 4px 28px rgba(0,0,0,0.06); }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem; font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink); text-decoration: none;
+    }
+    .logo em { color: var(--blue); font-style: normal; }
+
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px; background: var(--blue); transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--blue); }
+    .nav-links a.active::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--ink); color: #fff;
+      padding: 0.5rem 1.4rem; border-radius: 99px;
+      font-size: 0.83rem; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--blue); transform: scale(1.03); }
+
+    .page-header {
+      padding: 140px 6vw 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 80px solid var(--blue-dim);
+      pointer-events: none;
+    }
+    .header-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue);
+      background: var(--blue-dim); border: 1px solid var(--blue-mid);
+      padding: 0.35rem 1rem; border-radius: 99px; margin-bottom: 1.6rem;
+    }
+    .page-header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+    }
+    .page-header h1 em { color: var(--blue); font-style: italic; }
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .contact-section {
+      padding: 60px 6vw 100px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+    }
+
+    .contact-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .contact-card:hover {
+      transform: translateX(6px);
+      border-color: var(--blue);
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-dim);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--blue);
+    }
+    .card-content h4 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .card-content .value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .card-content a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .card-content a:hover { color: var(--blue); }
+
+    .hours-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .hours-card h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .hours-list p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hours-list span {
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .map-placeholder {
+      margin-top: 2rem;
+      background: var(--cream);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--muted);
+    }
+    .map-placeholder i {
+      font-size: 2rem;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .form-sub {
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      font-size: 0.9rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .field {
+      margin-bottom: 1.2rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(23,65,245,0.1);
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: 1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover {
+      background: #0f2fc2;
+      transform: translateY(-2px);
+    }
+
+    .faq-section {
+      padding: 80px 6vw;
+      background: var(--cream);
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 2rem auto 0;
+    }
+    .faq-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+    .faq-item h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--blue);
+    }
+    .faq-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    #toast {
+      position: fixed; bottom: 28px; right: 28px; z-index: 1200;
+      background: var(--ink); color: #fff;
+      padding: 0.85rem 1.5rem; border-radius: 99px;
+      font-size: 0.88rem;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; transform: none; }
+
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      padding: 4rem 6vw 2.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .footer-logo em { color: var(--blue); font-style: normal; }
+    .footer-col h5 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.6rem; }
+    .footer-col a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<nav id="mainNav">
+  <a class="logo" href="#">Snape<em>it</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="service.html">Services</a></li>
+    <li><a href="why.html">Why Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="tel:09025600247" class="nav-cta"><i class="fas fa-phone-alt"></i> 0902 560 0247</a>
+</nav>
+
+<div class="page-header">
+  <div class="header-eyebrow reveal">
+    <span class="dot"></span> Let's Connect
+  </div>
+  <h1 class="reveal d1">Let's Build Something <em>Great</em></h1>
+  <p class="reveal d2">Have a project in mind? Need tech support? We're just a message away — let's bring your ideas to life.</p>
+</div>
+
+<section class="contact-section">
+  <div class="contact-grid">
+    <div>
+      <div class="contact-card reveal">
+        <div class="card-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="card-content">
+          <h4>Call / WhatsApp</h4>
+          <div class="value"><a href="tel:09025600247">0902 560 0247</a></div>
+        </div>
+      </div>
+      <div class="contact-card reveal d1">
+        <div class="card-icon"><i class="fas fa-envelope"></i></div>
+        <div class="card-content">
+          <h4>Email</h4>
+          <div class="value"><a href="mailto:info@snapneit.com">info@snapneit.com</a></div>
+          <div class="value" style="font-size:0.85rem;"><a href="mailto:support@snapeit.ng">support@snapeit.ng</a></div>
+        </div>
+      </div>
+      <div class="contact-card reveal d2">
+        <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="card-content">
+          <h4>Visit Us</h4>
+          <div class="value">23, Adeyemo Alakija Street, Ikeja, Lagos, Nigeria</div>
+        </div>
+      </div>
+      <div class="hours-card reveal d3">
+        <h4><i class="far fa-clock"></i> Business Hours</h4>
+        <div class="hours-list">
+          <p><span>Monday – Friday:</span> 9:00 AM – 7:00 PM</p>
+          <p><span>Saturday:</span> 10:00 AM – 5:00 PM</p>
+          <p><span>Sunday:</span> 12:00 PM – 5:00 PM (Phone support)</p>
+          <p><span>Emergency Support:</span> 24/7 for existing clients</p>
+        </div>
+      </div>
+      <div class="map-placeholder reveal d3">
+        <i class="fas fa-map"></i>
+        <span>📍 Ikeja, Lagos, Nigeria</span>
+        <small style="font-size:0.7rem;">Office hours: Mon–Sat 9am–7pm</small>
+      </div>
+    </div>
+
+    <div class="contact-form reveal d2">
+      <div class="form-title">Send a Message</div>
+      <div class="form-sub">We'll get back to you within 24 hours.</div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" id="fullName" required>
+          </div>
+          <div class="field">
+            <label>Email Address *</label>
+            <input type="email" id="emailAddr" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" id="phoneNum">
+        </div>
+        <div class="field">
+          <label>Service of Interest</label>
+          <select id="serviceSelect">
+            <option value="">Select a service...</option>
+            <option>Microsoft 365 Support</option>
+            <option>Custom Software Development</option>
+            <option>Web Design & Development</option>
+            <option>Solar & Inverter Solutions</option>
+            <option>CCTV Installation</option>
+            <option>POS Software</option>
+            <option>Other / Multiple Services</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Message *</label>
+          <textarea id="msgText" rows="4" placeholder="Tell us about your project or question..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+    <div class="section-kicker reveal">Quick Answers</div>
+    <h2 class="reveal d1">Frequently Asked <em>Questions</em></h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item reveal">
+      <h4>What areas do you serve?</h4>
+      <p>We're based in Lagos but serve clients across Nigeria — remotely and on-site for larger projects.</p>
+    </div>
+    <div class="faq-item reveal d1">
+      <h4>Do you offer emergency support?</h4>
+      <p>Yes! Existing clients get 24/7 priority support for critical issues.</p>
+    </div>
+    <div class="faq-item reveal d2">
+      <h4>How quickly do you respond?</h4>
+      <p>We aim to reply to all inquiries within 2–4 business hours during workdays.</p>
+    </div>
+    <div class="faq-item reveal d3">
+      <h4>Can I get a free consultation?</h4>
+      <p>Absolutely — we offer free initial consultations to understand your needs.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Snape<em>it</em></div>
+      <div class="footer-tagline">Smart solutions, future-proof tech.<br>Built in Lagos for Nigeria and beyond.</div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+       <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="why.html">Why Snapeit</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="index.html#services">Microsoft 365</a></li>
+        <li><a href="index.html#services">Web Design</a></li>
+        <li><a href="index.html#services">Solar Systems</a></li>
+        <li><a href="index.html#services">CCTV & POS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Snapeit · Technology for tomorrow, built in Lagos 🇳🇬</span>
+    <div class="social-row">
+      <a href="#" class="soc-link"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="soc-link"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="soc-link"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+  const form = document.getElementById('contactForm');
+  const toast = document.getElementById('toast');
+  function showToast(msg, dur = 3000) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), dur);
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('emailAddr').value.trim();
+    const message = document.getElementById('msgText').value.trim();
+    if (!name || !email || !message) {
+      showToast('⚠️ Please fill in name, email, and message.');
+      return;
+    }
+    showToast('✅ Message sent — we\'ll reply within 24 hours.');
+    form.reset();
+  });
+</script>
+</body>
+</html>
